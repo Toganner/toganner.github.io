@@ -391,16 +391,19 @@ li:last-child { margin-bottom: 0; }
 }
 
 
-/* STANDALONE PAGES: Prominent PDF download and calendar title. */
-.resume-download-actions {
-  display: flex;
-  justify-content: center;
-}
-.resume-download-actions .resume-button {
-  margin-top: 14px;
+/* STANDALONE PAGES: Prominent top-right PDF download and calendar title. */
+.standalone-resume .resume-page-nav .resume-button {
+  margin-top: 0;
+  margin-left: auto;
   font-size: 15px;
   min-height: 46px;
   padding: 10px 24px;
+}
+@media (max-width: 640px) {
+  .standalone-resume .resume-page-nav .resume-button {
+    font-size: 14px;
+    padding: 8px 14px;
+  }
 }
 .calendar-heading {
   font-size: 32px;

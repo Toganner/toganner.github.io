@@ -389,3 +389,24 @@ li:last-child { margin-bottom: 0; }
   .sent-body { min-height: 100svh; }
   .sent-page .sent-panel { padding: 36px 20px; }
 }
+
+
+/* STANDALONE PAGES: Prominent PDF download and calendar title. */
+.resume-download-actions {
+  display: flex;
+  justify-content: center;
+}
+.resume-download-actions .resume-button {
+  margin-top: 14px;
+  font-size: 15px;
+  min-height: 46px;
+  padding: 10px 24px;
+}
+.calendar-heading {
+  font-size: 32px;
+  margin-bottom: 12px;
+  letter-spacing: -.02em;
+}
+@media (max-width: 640px) {
+  .calendar-heading { font-size: 28px; }
+}

@@ -28,8 +28,8 @@
             <a href="https://www.instagram.com/logantanner37/" target="_blank" rel="noopener noreferrer">Instagram</a>
           </nav>
           <div class="resume-actions">
-            <a class="resume-button" href="resume.pdf" download="Logan-Tanner-Resume.pdf">Download Resume (PDF)</a>
-            <a class="resume-button secondary-button" href="resume.html">View Full Resume</a>
+            <a class="resume-button" href="resume.html">View Full Resume</a>
+            <a class="resume-button secondary-button" href="calendar.html">View Availability</a>
           </div>
         </div>
       </header>
@@ -45,21 +45,6 @@
         </div>
       </section>
     </div>
-
-    <!-- AVAILABILITY: To replace the calendar, edit the iframe's src below. -->
-    <section class="content-panel schedule-panel" id="availability" aria-labelledby="availability-heading">
-      <h2 class="panel-heading" id="availability-heading">My Availability</h2>
-      <p class="panel-note">Times are shown in Central Time.</p>
-      <iframe
-        id="availability-calendar"
-        class="calendar-frame"
-        title="Logan Tanner's availability"
-        src="https://calendar.google.com/calendar/embed?height=600&amp;wkst=1&amp;ctz=America%2FChicago&amp;showPrint=0&amp;mode=WEEK&amp;showTitle=0&amp;showCalendars=0&amp;src=bG9nYW4udGFubmVyNzdAZ21haWwuY29t&amp;src=ZDZhMjkyODIzZDk1OGJjOTlhOWUzZjk0M2RmOTgwN2ZhODllMWE4MWRiZTJlMjk5Yzg3MWVlMTFmYzcwYzhhYUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&amp;src=MWM5ZGU3MzM1ODMzNGIyMDM4ZTNiMDhjM2EyMGRmZWI4ODliNGUxZDgzYmU5YTdkZGIyNzZhMzg2ODE3ZjNiZEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&amp;src=YzczZDZiZmE5MDc0ZmU2ZDlmOWE5MjNlNTEyMWY1NzkzN2NlMjA0MWZhYTU0OWRjMDg4MjA5YzMwNmZmMzA3OEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&amp;color=%23f6bf26&amp;color=%23841617&amp;color=%237986cb&amp;color=%23039be5"
-        width="800"
-        height="600"
-        loading="lazy">
-      </iframe>
-    </section>
 
     <!-- CONTACT: Formspree delivers messages to the recipient configured in your dashboard. -->
     <section class="content-panel contact-panel" id="contact" aria-labelledby="contact-heading">
@@ -86,15 +71,6 @@
   </main>
 
   <script>
-    // On small screens, show the calendar's list view for easier reading.
-    // The same calendars and time zone are used on all screens.
-    const availabilityCalendar = document.getElementById('availability-calendar');
-    if (window.matchMedia('(max-width: 640px)').matches) {
-      const calendarUrl = new URL(availabilityCalendar.src);
-      calendarUrl.searchParams.set('mode', 'AGENDA');
-      availabilityCalendar.src = calendarUrl.toString();
-    }
-
     // CONTACT: Submit directly to Formspree, then open the confirmation page on success.
     // Without JavaScript, the form uses Formspree's standard submission page.
     const contactForm = document.getElementById('contact-form');

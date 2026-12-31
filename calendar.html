@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logan Tanner | Availability</title>
+  <meta name="description" content="View Logan Tanner's availability.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://toganner.com/calendar.html">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="resume-page">
+    <!-- AVAILABILITY: To replace the calendar, edit the iframe's src below. -->
+    <section class="profile-panel schedule-panel" id="availability" aria-labelledby="availability-heading">
+      <nav class="resume-page-nav" aria-label="Calendar navigation">
+        <a href="./">← Back to Home</a>
+      </nav>
+      <h1 class="resume-heading calendar-heading" id="availability-heading">My Availability</h1>
+      <p class="panel-note">Times are shown in Central Time.</p>
+      <iframe
+        id="availability-calendar"
+        class="calendar-frame"
+        title="Logan Tanner's availability"
+        src="https://calendar.google.com/calendar/embed?height=600&amp;wkst=1&amp;ctz=America%2FChicago&amp;showPrint=0&amp;mode=WEEK&amp;showTitle=0&amp;showCalendars=0&amp;src=bG9nYW4udGFubmVyNzdAZ21haWwuY29t&amp;src=ZDZhMjkyODIzZDk1OGJjOTlhOWUzZjk0M2RmOTgwN2ZhODllMWE4MWRiZTJlMjk5Yzg3MWVlMTFmYzcwYzhhYUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&amp;src=MWM5ZGU3MzM1ODMzNGIyMDM4ZTNiMDhjM2EyMGRmZWI4ODliNGUxZDgzYmU5YTdkZGIyNzZhMzg2ODE3ZjNiZEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&amp;src=YzczZDZiZmE5MDc0ZmU2ZDlmOWE5MjNlNTEyMWY1NzkzN2NlMjA0MWZhYTU0OWRjMDg4MjA5YzMwNmZmMzA3OEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&amp;color=%23f6bf26&amp;color=%23841617&amp;color=%237986cb&amp;color=%23039be5"
+        width="800"
+        height="600"
+        loading="lazy">
+      </iframe>
+    </section>
+  </main>
+
+  <script>
+    // On small screens, show the calendar's list view for easier reading.
+    // The same calendars and time zone are used on all screens.
+    const availabilityCalendar = document.getElementById('availability-calendar');
+    if (window.matchMedia('(max-width: 640px)').matches) {
+      const calendarUrl = new URL(availabilityCalendar.src);
+      calendarUrl.searchParams.set('mode', 'AGENDA');
+      availabilityCalendar.src = calendarUrl.toString();
+    }
+  </script>
+</body>
+</html>

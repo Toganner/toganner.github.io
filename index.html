@@ -61,21 +61,25 @@
       </iframe>
     </section>
 
-    <!-- CONTACT: Visitors can compose a message and open a prefilled email draft. -->
+    <!-- CONTACT: Formspree delivers messages to the recipient configured in your dashboard. -->
     <section class="content-panel contact-panel" id="contact" aria-labelledby="contact-heading">
-      <h2 class="panel-heading" id="contact-heading">Get in Touch</h2>
+      <h2 class="panel-heading" id="contact-heading">Contact Me</h2>
 
-      <div class="contact-form">
+      <form id="contact-form" class="contact-form" action="https://formspree.io/f/maejklgb" method="POST">
+        <input type="hidden" name="subject" value="Message from toganner.com">
+        <div class="form-field full-width">
+          <label for="contact-email">Your Email</label>
+          <input id="contact-email" type="email" name="email" autocomplete="email" placeholder="name@example.com" required>
+        </div>
         <div class="form-field full-width">
           <label for="contact-message">Message</label>
-          <textarea id="contact-message" name="message" rows="6" maxlength="2000" placeholder="Write your message here..."></textarea>
+          <textarea id="contact-message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
         </div>
         <div class="full-width form-actions">
-          <a id="email-app-link" class="resume-button" href="mailto:email@toganner.com?subject=Message%20from%20toganner.com">Open Email Draft</a>
-          <a id="gmail-link" class="resume-button secondary-button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=email%40toganner.com&amp;su=Message%20from%20toganner.com" target="_blank" rel="noopener noreferrer">Open in Gmail</a>
-          <p class="form-note">Your message will open as a draft in your email app or Gmail. Send it from there.</p>
+          <button id="send-message" class="resume-button" type="submit">Send Message</button>
+          <p id="contact-status" class="form-note" role="status" aria-live="polite"></p>
         </div>
-      </div>
+      </form>
     </section>
 
 
@@ -91,25 +95,39 @@
       availabilityCalendar.src = calendarUrl.toString();
     }
 
-    // CONTACT: Update both draft links with the message as the visitor types.
-    // The website does not send or store form messages.
-    const messageInput = document.getElementById('contact-message');
-    const emailAppLink = document.getElementById('email-app-link');
-    const gmailLink = document.getElementById('gmail-link');
+    // CONTACT: Submit directly to Formspree, then open the confirmation page on success.
+    // Without JavaScript, the form uses Formspree's standard submission page.
+    const contactForm = document.getElementById('contact-form');
+    const sendButton = document.getElementById('send-message');
+    const contactStatus = document.getElementById('contact-status');
 
-    function updateDraftLinks() {
-      const recipient = 'email@toganner.com';
-      const subject = 'Message from toganner.com';
-      const message = messageInput.value;
-      emailAppLink.href = 'mailto:' + recipient + '?subject=' +
-        encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
-      gmailLink.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' +
-        encodeURIComponent(recipient) + '&su=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(message);
-    }
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (sendButton.disabled) return;
 
-    messageInput.addEventListener('input', updateDraftLinks);
-    updateDraftLinks();
+      sendButton.disabled = true;
+      sendButton.textContent = 'Sending...';
+      contactStatus.textContent = '';
+      contactStatus.classList.remove('form-error');
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { Accept: 'application/json' }
+        });
+
+        if (!response.ok) throw new Error('Submission unsuccessful');
+
+        contactForm.reset();
+        window.location.assign('sent.html');
+      } catch (error) {
+        contactStatus.textContent = 'Unable to send your message. Please try again, or email me at email@toganner.com.';
+        contactStatus.classList.add('form-error');
+        sendButton.disabled = false;
+        sendButton.textContent = 'Send Message';
+      }
+    });
   </script>
 </body>
 </html>

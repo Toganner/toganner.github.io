@@ -120,7 +120,7 @@ li:last-child { margin-bottom: 0; }
 .resume-panel .resume-section:first-of-type { padding-top: 20px; }
 
 /* DESKTOP BACKGROUND: Replace background.webp to use a different photo.
-   On mobile and narrow screens the original white layout is unchanged. */
+   Mobile and tablet background styling is defined at the end of this file. */
 @media screen and (min-width: 1024px) {
   body {
     min-height: 100vh;
@@ -317,5 +317,75 @@ li:last-child { margin-bottom: 0; }
   }
 }
 
-/* CONTACT: Keep the browser-based email option visually secondary. */
-.form-actions .secondary-button { border: 1px solid var(--navy); }
+/* CONTACT SUBMISSION AND CONFIRMATION PAGE */
+.contact-form .form-actions {
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+#contact-status:empty { display: none; }
+.form-error { color: #9e2828; }
+.resume-button:disabled { opacity: .7; cursor: wait; }
+.resume-button:focus-visible { outline: 3px solid #6e8fb5; outline-offset: 4px; }
+
+.sent-body { min-height: 100vh; display: grid; place-items: center; }
+.sent-page.resume-page { width: min(calc(100% - 40px), 620px); }
+.sent-panel {
+  padding: 36px 20px;
+  text-align: center;
+}
+.sent-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 2px solid #39805c;
+  border-radius: 50%;
+  color: #39805c;
+  font-size: 34px;
+  line-height: 1;
+  margin-bottom: 18px;
+}
+.sent-panel h1 { margin-bottom: 12px; }
+.sent-panel p { color: var(--muted); }
+.sent-panel .resume-button { margin-top: 24px; }
+@media screen and (min-width: 1024px) {
+  .sent-page .sent-panel { padding: 58px 44px; }
+}
+
+
+/* MOBILE BACKGROUND: Keep the photo visible around white content panels.
+   A fixed background layer avoids mobile browser issues with background-attachment. */
+@media screen and (max-width: 1023px) {
+  body {
+    min-height: 100vh;
+    background-color: #38556c;
+    isolation: isolate;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("background.webp") center / cover no-repeat;
+  }
+  .resume-page {
+    width: min(calc(100% - 20px), 880px);
+    margin: 10px auto;
+    padding: 0;
+  }
+  .profile-panel,
+  .content-panel,
+  .resume-panel {
+    background: #fff;
+    padding: 22px clamp(12px, 3vw, 30px);
+    border-top: 0;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .15);
+  }
+  .content-panel { margin-top: 12px; }
+  .standalone-resume .resume-panel { padding-top: 22px; }
+  .sent-body { min-height: 100svh; }
+  .sent-page .sent-panel { padding: 36px 20px; }
+}

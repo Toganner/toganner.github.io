@@ -109,3 +109,24 @@ li:last-child { margin-bottom: 0; }
   .resume-button { display: none; }
   .resume-entry { break-inside: avoid; }
 }
+
+/* DESKTOP BACKGROUND: Replace background.webp to use a different photo.
+   On mobile and narrow screens the original white layout is unchanged. */
+@media screen and (min-width: 1024px) {
+  body {
+    min-height: 100vh;
+    background-color: #38556c;
+    background-image: url("background.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  .resume-page {
+    width: min(calc(100% - 64px), 968px);
+    margin: 28px auto;
+    padding: 48px 44px 60px;
+    background: #fff;
+    box-shadow: 0 3px 22px rgba(0, 0, 0, .18);
+  }
+}

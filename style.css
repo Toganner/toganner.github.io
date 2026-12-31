@@ -316,3 +316,6 @@ li:last-child { margin-bottom: 0; }
     padding: 0 0 6px;
   }
 }
+
+/* CONTACT: Keep the browser-based email option visually secondary. */
+.form-actions .secondary-button { border: 1px solid var(--navy); }

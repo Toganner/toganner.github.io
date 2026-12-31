@@ -21,19 +21,22 @@
         <img class="headshot" src="headshot.webp" alt="Logan Tanner" width="140" height="140">
         <div class="profile-info">
           <h1>Logan Tanner</h1>
-          <p class="subtitle"><strong>M.S. Student, Electrical and Computer Engineering<br>RF Antennas</strong></p>
+          <p class="subtitle"><strong>M.S. Student, Electrical and Computer Eng.<br>RF Antennas</strong></p>
           <nav class="contact-links" aria-label="Contact information">
             <a href="mailto:email@toganner.com">email@toganner.com</a>
             <a href="https://www.linkedin.com/in/logan-m-tanner" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="https://www.instagram.com/logantanner37/" target="_blank" rel="noopener noreferrer">Instagram</a>
           </nav>
-          <a class="resume-button" href="resume.pdf" download="Logan-Tanner-Resume.pdf">Download Resume (PDF)</a>
+          <div class="resume-actions">
+            <a class="resume-button" href="resume.pdf" download="Logan-Tanner-Resume.pdf">Download Resume (PDF)</a>
+            <a class="resume-button secondary-button" href="resume.html">View Full Resume</a>
+          </div>
         </div>
       </header>
 
       <!-- ABOUT ME: Edit the paragraph(s) below to update your bio. -->
       <section class="about-me" id="about">
-        <h2 style="text-align: center;">About Me</h2>
+        <h2>About Me</h2>
         <div class="bio">
           <p>I’m a graduate student at the University of Oklahoma pursuing my M.S. in Electrical and Computer Engineering.</p>
           <p>My technical interests are centered around RF engineering, circuit design, radar, antennas, and hardware systems. I perform research at the Advanced Radar Research Center, where I’m building my foundation in RF engineering and working with tools such as MATLAB, HFSS, and ADS.</p>
@@ -43,117 +46,81 @@
       </section>
     </div>
 
-    <section class="resume-panel" aria-labelledby="resume-heading">
-      <h2 class="resume-heading" id="resume-heading" style="text-align: center;">Resume</h2>
+    <!-- AVAILABILITY: To replace the calendar, edit the iframe's src below. -->
+    <section class="content-panel schedule-panel" id="availability" aria-labelledby="availability-heading">
+      <h2 class="panel-heading" id="availability-heading">My Availability</h2>
+      <p class="panel-note">Times are shown in Central Time.</p>
+      <iframe
+        id="availability-calendar"
+        class="calendar-frame"
+        title="Logan Tanner's availability"
+        src="https://calendar.google.com/calendar/embed?height=600&amp;wkst=1&amp;ctz=America%2FChicago&amp;showPrint=0&amp;mode=WEEK&amp;showTitle=0&amp;showCalendars=0&amp;src=bG9nYW4udGFubmVyNzdAZ21haWwuY29t&amp;src=ZDZhMjkyODIzZDk1OGJjOTlhOWUzZjk0M2RmOTgwN2ZhODllMWE4MWRiZTJlMjk5Yzg3MWVlMTFmYzcwYzhhYUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&amp;src=MWM5ZGU3MzM1ODMzNGIyMDM4ZTNiMDhjM2EyMGRmZWI4ODliNGUxZDgzYmU5YTdkZGIyNzZhMzg2ODE3ZjNiZEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&amp;src=YzczZDZiZmE5MDc0ZmU2ZDlmOWE5MjNlNTEyMWY1NzkzN2NlMjA0MWZhYTU0OWRjMDg4MjA5YzMwNmZmMzA3OEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&amp;color=%23f6bf26&amp;color=%23841617&amp;color=%237986cb&amp;color=%23039be5"
+        width="800"
+        height="600"
+        loading="lazy">
+      </iframe>
+    </section>
 
-      <!-- EDUCATION: Add or update degrees and honors here. -->
-      <section class="resume-section" id="education">
-        <h3 class="section-title">Education</h3>
+    <!-- CONTACT: Edit the labels or fields below to customize the contact form.
+         The form opens an email draft; it does not send through this website. -->
+    <section class="content-panel contact-panel" id="contact" aria-labelledby="contact-heading">
+      <h2 class="panel-heading" id="contact-heading">Get in Touch</h2>
 
-        <article class="resume-entry">
-          <div class="entry-heading">
-            <h4>University of Oklahoma</h4>
-            <span class="location">Norman, OK</span>
-          </div>
-          <div class="degree">
-            <p>M.S. in Electrical and Computer Engineering</p>
-            <span class="date">Expected May 2028</span>
-          </div>
-          <div class="degree">
-            <p>B.S. in Computer Engineering with Honors (GPA: 3.98)</p>
-            <span class="date">December 2026</span>
-          </div>
-          <p class="honors"><strong>Honors and Awards:</strong> Outstanding Senior in Computer Engineering, Tau Beta Pi, Eta Kappa Nu, Alpha Lambda Delta, Phi Kappa Phi</p>
-        </article>
-      </section>
-
-      <!-- WORK EXPERIENCE: Copy an entire resume-entry article to add a new position. -->
-      <section class="resume-section" id="experience">
-        <h3 class="section-title">Work Experience</h3>
-
-        <article class="resume-entry">
-          <div class="entry-heading">
-            <h4>Advanced Radar Research Center</h4>
-            <span class="location">Norman, OK</span>
-          </div>
-          <div class="entry-subheading">
-            <p class="role">Undergraduate Research Associate</p>
-            <span class="date">May 2025 – Present</span>
-          </div>
-          <ul>
-            <li>Investigating for an Honors Thesis when to use noise matching, impedance matching, high-impedance buffers, or direct connections to optimize signal transmission through a system.</li>
-            <li>Tested antenna prototypes in anechoic chambers with RF and microwave equipment.</li>
-            <li>Measured the performance of a high impedance buffer with a balun in a TV antenna system.</li>
-          </ul>
-        </article>
-
-        <article class="resume-entry">
-          <div class="entry-heading">
-            <h4>Sandia National Laboratories</h4>
-            <span class="location">Albuquerque, NM</span>
-          </div>
-          <div class="entry-subheading">
-            <p class="role">Special Radars Summer Intern</p>
-            <span class="date">May 2026 – August 2026</span>
-          </div>
-          <ul>
-            <li>Researched RF components and layout to better understand existing design and practices.</li>
-            <li>Tested RF components to examine the differences between theoretical and pragmatic behavior.</li>
-            <li>Laid out PCBs with Altium and Xpedition after developing schematics from conceptual designs.</li>
-            <li>Tested RF circuits using equipment such as a signal generator, VNA, spectrum analyzer, oscilloscope, power meter, multimeter, power supply, and power amplifier.</li>
-            <li>Assembled RF PCBs using a soldering iron, hot plate, microscope, and hot air gun.</li>
-            <li>Diagnosed RF oscillation issues through systematic troubleshooting and iterative debugging.</li>
-            <li>Assisted with PA design and testing, validating circuit performance through bench measurements and analysis.</li>
-          </ul>
-        </article>
-      </section>
-
-      <!-- LEADERSHIP EXPERIENCE -->
-      <section class="resume-section" id="leadership">
-        <h3 class="section-title">Leadership Experience</h3>
-
-        <article class="resume-entry">
-          <div class="entry-heading">
-            <h4>IEEE Sooners</h4>
-            <span class="location">Norman, OK</span>
-          </div>
-          <div class="entry-subheading">
-            <p class="role">President and Founding Member, Former Events Coordinator</p>
-            <span class="date">Fall 2024 – Present</span>
-          </div>
-          <ul>
-            <li>Established the IEEE Student Branch at OU, creating opportunities for ECE students through professional development, networking, and hands-on learning.</li>
-            <li>Secured the chapter's first corporate sponsorships and substantial university funding, expanding resources for events, competitions, and member development.</li>
-            <li>Built sustainable chapter operations, including officer onboarding, defined responsibilities, documentation, alumni engagement, and recurring events.</li>
-            <li>Developed relationships with faculty, industry professionals, and IEEE organizations.</li>
-            <li>Received the Individual Member Achievement Award at the 2026 IEEE Region 5 Conference.</li>
-          </ul>
-
-          <!-- OPTIONAL PHOTO: Upload an image to the repository, then remove the comment
-               markers around this example and change the filename, alt text, and caption.
-
-          <figure class="resume-photo">
-            <img src="ieee-event.jpg" alt="IEEE Sooners event" loading="lazy">
-            <figcaption>IEEE Sooners event</figcaption>
-          </figure>
-
-          -->
-        </article>
-      </section>
-
-      <!-- SKILLS -->
-      <section class="resume-section" id="skills">
-        <h3 class="section-title">Skills</h3>
-        <ul class="skills-list">
-          <li><strong>Programming:</strong> MATLAB, Arduino, Java, C++</li>
-          <li><strong>Software:</strong> HFSS, Altium, ADS, Xpedition, Inventor, Fusion 360</li>
-          <li><strong>Physical:</strong> RF and microwave equipment, electronics and circuitry prototyping</li>
-        </ul>
-      </section>
-
-      <!-- NEW SECTIONS: Copy a section above to add projects, publications, awards, etc. -->
+      <form class="contact-form" id="contact-form" action="mailto:email@toganner.com" method="get">
+        <div class="form-field">
+          <label for="contact-name">Name <span class="optional">(optional)</span></label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100">
+        </div>
+        <div class="form-field">
+          <label for="contact-email">Email address</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        </div>
+        <div class="form-field full-width">
+          <label for="contact-subject">Subject <span class="optional">(optional)</span></label>
+          <input id="contact-subject" name="subject" type="text" maxlength="150">
+        </div>
+        <div class="form-field full-width">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="6" maxlength="2000" required></textarea>
+        </div>
+        <div class="full-width form-actions">
+          <button class="resume-button" type="submit">Open Email Draft</button>
+          <p class="form-note">Opens your email app with the message filled in. You still need to send it.</p>
+        </div>
+      </form>
+      <noscript><p class="form-note">You can also email me directly at <a href="mailto:email@toganner.com">email@toganner.com</a>.</p></noscript>
     </section>
 
   </main>
+
+  <script>
+    // On small screens, show the calendar's list view for easier reading.
+    // The same calendars and time zone are used on all screens.
+    const availabilityCalendar = document.getElementById('availability-calendar');
+    if (window.matchMedia('(max-width: 640px)').matches) {
+      const calendarUrl = new URL(availabilityCalendar.src);
+      calendarUrl.searchParams.set('mode', 'AGENDA');
+      availabilityCalendar.src = calendarUrl.toString();
+    }
+
+    // CONTACT FORM: Creates an email draft on the visitor's device.
+    // No messages or form data are sent directly by the website.
+    document.getElementById('contact-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const name = form.get('name').trim();
+      const email = form.get('email').trim();
+      const subject = form.get('subject').trim() || 'Message from toganner.com';
+      const message = form.get('message').trim();
+      const body = [
+        message,
+        '',
+        name ? 'Name: ' + name : '',
+        'Reply email: ' + email
+      ].filter((line, index) => line !== '' || index === 1).join('\r\n');
+      window.location.href = 'mailto:email@toganner.com?subject=' +
+        encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  </script>
 </body>
 </html>

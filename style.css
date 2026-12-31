@@ -24,7 +24,7 @@ body {
 a { color: var(--navy); text-decoration: none; }
 a:hover { text-decoration: underline; }
 a:focus-visible { outline: 3px solid #6e8fb5; outline-offset: 4px; }
-h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3, h4, p, figure { margin: 0; }
 
 /* PROFILE HEADER */
 .profile { display: flex; align-items: center; gap: 28px; padding-bottom: 31px; border-bottom: 1px solid var(--line); }
@@ -51,7 +51,7 @@ h1 { color: var(--navy); font-size: clamp(36px, 6vw, 48px); line-height: 1.1; fo
 
 /* RESUME SECTIONS */
 .resume-section { padding-top: 28px; }
-h2 {
+h2, .section-title {
   color: var(--navy);
   font-size: 22px;
   font-weight: 700;
@@ -69,7 +69,7 @@ h2 {
   align-items: baseline;
   gap: 18px;
 }
-h3 { color: var(--text); font-size: 18px; line-height: 1.35; font-weight: 700; }
+h4 { color: var(--text); font-size: 18px; line-height: 1.35; font-weight: 700; }
 .entry-heading { margin-bottom: 3px; }
 .location { color: var(--muted); font-size: 14px; flex: 0 0 auto; }
 .date { color: var(--muted); font-size: 14px; white-space: nowrap; flex: 0 0 auto; }
@@ -95,7 +95,7 @@ li:last-child { margin-bottom: 0; }
   .contact-links { justify-content: center; gap: 5px 15px; }
   .resume-button { margin-top: 15px; }
   .resume-section { padding-top: 24px; }
-  h2 { font-size: 20px; }
+  h2, .section-title { font-size: 20px; }
   .entry-heading, .entry-subheading, .degree { flex-direction: column; align-items: flex-start; gap: 1px; }
   .entry-subheading { margin-top: 6px; }
   .date, .location { font-size: 13px; }
@@ -109,6 +109,15 @@ li:last-child { margin-bottom: 0; }
   .resume-button { display: none; }
   .resume-entry { break-inside: avoid; }
 }
+
+/* ABOUT ME AND RESUME PANELS */
+.profile { border-bottom: 0; padding-bottom: 24px; }
+.about-me { border-top: 1px solid var(--line); padding-top: 18px; }
+.about-me h2 { border-bottom: 0; padding-bottom: 0; margin-bottom: 10px; }
+.bio p + p { margin-top: 12px; }
+.resume-panel { border-top: 1px solid var(--line); margin-top: 25px; padding-top: 23px; }
+.resume-heading { font-size: 30px; border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.resume-panel .resume-section:first-of-type { padding-top: 20px; }
 
 /* DESKTOP BACKGROUND: Replace background.webp to use a different photo.
    On mobile and narrow screens the original white layout is unchanged. */
@@ -125,8 +134,17 @@ li:last-child { margin-bottom: 0; }
   .resume-page {
     width: min(calc(100% - 64px), 968px);
     margin: 28px auto;
-    padding: 48px 44px 60px;
+    padding: 0;
+  }
+  .profile-panel,
+  .resume-panel {
     background: #fff;
+    padding: 36px 44px;
     box-shadow: 0 3px 22px rgba(0, 0, 0, .18);
+  }
+  .resume-panel {
+    margin-top: 22px;
+    border-top: 0;
+    padding: 30px 44px 42px;
   }
 }
